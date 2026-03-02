@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kunwer Mobiles | Instant Finds, Right Here</title>
+    <meta name="description"
+        content="Kunwer Mobiles - The most professional mobile-first shop for flagship iPhones, Samsung, and Androids in Pakistan.">
+    <!-- Google Fonts: Outfit for titles, Inter for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Outfit:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: '#121212',
+                        offWhite: '#F5F5F7',
+                        neonGreen: '#39FF14',
+                        darkGreen: '#0A2A0A',
+                    },
+                    fontFamily: {
+                        outfit: ['Outfit', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'green-gradient': 'linear-gradient(135deg, #020617 0%, #052e16 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #121212;
+            color: #F5F5F7;
+            overflow-x: hidden;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(to bottom, transparent, #121212);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hover-reveal {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .social-handle {
+            width: 0;
+            overflow: hidden;
+            transition: width 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .social-link:hover .social-handle {
+            width: 120px;
+            margin-left: 10px;
+        }
+
+        .v-counter {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Smooth transitions */
+        .page-transition {
+            transition: opacity 0.4s ease;
+        }
+
+        .btn-click-anim:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+
+<body class="mobile-first">
+
+    <!-- Header / Nav -->
+    <header class="fixed top-0 w-full z-50 glass-card">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-outfit font-bold text-white tracking-tight">KUNWER <span
+                    class="text-neonGreen">MOBILES</span></h1>
+            <div id="visitor-container"
+                class="hidden md:flex items-center gap-2 text-xs font-inter bg-white/10 px-3 py-1.5 rounded-full border border-white/20">
+                <span class="w-1.5 h-1.5 bg-neonGreen rounded-full animate-pulse"></span>
+                <span class="text-white/70">Live Visitors:</span>
+                <span id="visitor-count" class="font-bold v-counter">1,240</span>
+            </div>
+            <button class="md:hidden text-white"><i data-lucide="menu"></i></button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[80vh] flex items-center pt-20 overflow-hidden bg-green-gradient">
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-8 items-center relative z-10">
+            <div id="hero-text">
+                <span
+                    class="inline-block py-1 px-3 mb-4 text-xs font-semibold bg-neonGreen/10 border border-neonGreen/30 text-neonGreen rounded-full uppercase tracking-widest">Premium
+                    Collection 2026</span>
+                <h2 class="text-5xl md:text-7xl font-outfit font-bold mb-6 leading-tight">Instant Finds,<br><span
+                        class="text-neonGreen">Right Here.</span></h2>
+                <p class="text-lg text-white/70 mb-8 max-w-md font-light leading-relaxed">Experience the future of
+                    mobility. The finest selection of flagship devices curated for your lifestyle.</p>
+                <div class="flex gap-4">
+                    <a href="#new-mobiles"
+                        class="btn-click-anim bg-neonGreen text-black px-8 py-3.5 rounded-xl font-bold transition-all hover:bg-white hover:shadow-[0_0_20px_rgba(57,255,20,0.3)]">Browse
+                        Store</a>
+                    <a href="#used-mobiles"
+                        class="btn-click-anim border border-white/20 px-8 py-3.5 rounded-xl font-bold hover:bg-white/10 transition-all">Pre-Owned</a>
+                </div>
+            </div>
+            <div id="hero-image" class="relative group">
+                <div
+                    class="absolute -top-20 -right-20 w-64 h-64 bg-neonGreen/20 rounded-full blur-[100px] animate-pulse">
+                </div>
+                <img src="images/hero.png" alt="Flagship Smartphone"
+                    class="relative z-10 w-full max-w-lg mx-auto drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)] transform transition-transform group-hover:scale-105 duration-700">
+            </div>
+        </div>
+        <!-- Live Visitor Badges (Mobile Layout) -->
+        <div
+            class="absolute bottom-10 left-6 md:hidden flex items-center gap-2 text-xs font-inter bg-white/10 px-3 py-1.5 rounded-full border border-white/20 z-20">
+            <span class="w-1.5 h-1.5 bg-neonGreen rounded-full animate-pulse"></span>
+            <span class="text-white/70">Live Visitors: <span id="visitor-count-mobile"
+                    class="font-bold text-white ml-1">1,240</span></span>
+        </div>
+    </section>
+
+    <!-- Categories / Quick Nav -->
+    <section class="py-12 bg-charcoal">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <a href="#new-mobiles"
+                    class="btn-click-anim group relative overflow-hidden rounded-3xl h-64 border border-white/10 hover:border-neonGreen/50 transition-all duration-500">
+                    <img id="nav-new" src="images/iphone.png"
+                        class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-110 transition-transform duration-700"
+                        alt="New Mobiles">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                    <div class="absolute bottom-8 left-8">
+                        <h3 class="text-2xl font-outfit font-bold text-white mb-2">New Mobiles</h3>
+                        <p class="text-white/60 text-sm">2026 Latest Flagships</p>
+                    </div>
+                    <div
+                        class="absolute top-8 right-8 bg-neonGreen/20 p-2 rounded-full border border-neonGreen/30 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i data-lucide="arrow-up-right" class="text-neonGreen"></i>
+                    </div>
+                </a>
+                <!-- Card 2 -->
+                <a href="#used-mobiles"
+                    class="btn-click-anim group relative overflow-hidden rounded-3xl h-64 border border-white/10 hover:border-white/40 transition-all duration-500">
+                    <img id="nav-used" src="images/samsung.png"
+                        class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-110 transition-transform duration-700"
+                        alt="Used Mobiles">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                    <div class="absolute bottom-8 left-8">
+                        <h3 class="text-2xl font-outfit font-bold text-white mb-2">Used Mobiles</h3>
+                        <p class="text-white/60 text-sm">Verified Premium Gear</p>
+                    </div>
+                    <div
+                        class="absolute top-8 right-8 bg-white/20 p-2 rounded-full border border-white/30 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i data-lucide="arrow-up-right" class="text-white"></i>
+                    </div>
+                </a>
+                <!-- Card 3 -->
+                <a href="#accessories"
+                    class="btn-click-anim group relative overflow-hidden rounded-3xl h-64 border border-white/10 hover:border-white/40 transition-all duration-500">
+                    <img id="nav-acc" src="images/accessories.png"
+                        class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-110 transition-transform duration-700"
+                        alt="Accessories">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                    <div class="absolute bottom-8 left-8">
+                        <h3 class="text-2xl font-outfit font-bold text-white mb-2">Accessories</h3>
+                        <p class="text-white/60 text-sm">Elevate Your Experience</p>
+                    </div>
+                    <div
+                        class="absolute top-8 right-8 bg-white/20 p-2 rounded-full border border-white/30 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i data-lucide="arrow-up-right" class="text-white"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Showcase -->
+    <main class="py-20 bg-charcoal">
+        <div class="container mx-auto px-6">
+
+            <!-- iPhones Section -->
+            <div id="new-mobiles" class="mb-24">
+                <div class="flex items-end justify-between mb-12">
+                    <div>
+                        <h2 class="text-4xl font-outfit font-bold mb-4">iPhone <span
+                                class="text-neonGreen">Collection</span></h2>
+                        <p class="text-white/50 max-w-sm">The latest iterations of Apple's flagship technology.</p>
+                    </div>
+                    <div class="h-[2px] flex-grow mx-8 bg-white/5 hidden md:block mb-4"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- iPhone 15 Pro Max -->
+                    <div
+                        class="glass-card p-6 rounded-[2rem] group transition-all duration-500 hover:translate-y-[-10px] hover:border-neonGreen/30">
+                        <div class="relative overflow-hidden rounded-2xl aspect-[4/5] bg-black mb-6">
+                            <img src="images/iphone.png"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                alt="iPhone 15 Pro Max">
+                            <div
+                                class="absolute top-4 left-4 bg-neonGreen/10 backdrop-blur-md text-neonGreen text-[10px] font-bold px-3 py-1 rounded-full border border-neonGreen/20">
+                                NEW ARRIVAL</div>
+                        </div>
+                        <h3 class="text-xl font-outfit font-semibold mb-2">iPhone 15 Pro Max</h3>
+                        <p class="text-neonGreen font-bold text-2xl mb-6">PKR 495,000</p>
+                        <div class="flex gap-3">
+                            <button
+                                class="btn-click-anim flex-grow bg-white text-black font-bold py-3 rounded-xl hover:bg-neonGreen transition-colors">Buy
+                                Now</button>
+                            <button class="btn-click-anim bg-white/5 border border-white/10 p-3 rounded-xl text-sm px-5"
+                                onclick="alert('Specs: A17 Pro Chip, 256GB/512GB/1TB, 6.7 inch Display')">View
+                                Specs</button>
+                        </div>
+                    </div>
+                    <!-- iPhone 15 -->
+                    <div
+                        class="glass-card p-6 rounded-[2rem] group transition-all duration-500 hover:translate-y-[-10px] hover:border-white/20">
+                        <div class="relative overflow-hidden rounded-2xl aspect-[4/5] bg-black mb-6">
+                            <img src="images/iphone.png"
+                                class="w-full h-full object-cover group-hover:rotate-3 transition-transform duration-700"
+                                alt="iPhone 15">
+                        </div>
+                        <h3 class="text-xl font-outfit font-semibold mb-2">iPhone 15 (Standard)</h3>
+                        <p class="text-white font-bold text-2xl mb-6">PKR 345,000</p>
+                        <div class="flex gap-3">
+                            <button class="btn-click-anim flex-grow bg-white text-black font-bold py-3 rounded-xl">Buy
+                                Now</button>
+                            <button class="btn-click-anim bg-white/5 border border-white/10 p-3 rounded-xl text-sm px-5"
+                                onclick="alert('Specs: A16 Bionic, 128GB/256GB/512GB, 6.1 inch Display')">View
+                                Specs</button>
+                        </div>
+                    </div>
+                    <!-- Used iPhone 14 -->
+                    <div class="glass-card p-6 rounded-[2rem] group border-dashed border-white/20">
+                        <div
+                            class="relative overflow-hidden rounded-2xl aspect-[4/5] bg-black/50 mb-6 flex items-center justify-center p-8">
+                            <img src="images/iphone.png" class="w-full h-full object-cover grayscale opacity-30"
+                                alt="Used iPhone">
+                            <div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+                                <span
+                                    class="bg-yellow-500 text-black font-black px-4 py-2 rotate-12 text-sm uppercase">PRE-OWNED
+                                    (USED)</span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-outfit font-semibold mb-2 text-white/80">iPhone 14 Pro (9/10)</h3>
+                        <p class="text-white font-bold text-lg mb-6"><span class="line-through text-white/30 mr-2">PKR
+                                290,000</span> PKR 245,000</p>
+                        <div class="flex gap-3">
+                            <button
+                                class="btn-click-anim flex-grow bg-white text-black font-bold py-3 rounded-xl">Inquire</button>
+                            <button class="btn-click-anim bg-white/5 border border-white/10 p-3 rounded-xl text-sm px-5"
+                                onclick="alert('Battery: 92%, Scratches: None, Box: Available')">Condition</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Samsung Section -->
+            <div id="used-mobiles" class="mb-24">
+                <div class="flex items-end justify-between mb-12">
+                    <div>
+                        <h2 class="text-4xl font-outfit font-bold mb-4">Samsung <span
+                                class="text-white/60">Galaxy</span></h2>
+                        <p class="text-white/50 max-w-sm">Peak Android performance and innovation.</p>
+                    </div>
+                    <div class="h-[2px] flex-grow mx-8 bg-white/5 hidden md:block mb-4"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- S24 Ultra -->
+                    <div
+                        class="glass-card p-6 rounded-[2rem] group transition-all duration-500 hover:translate-y-[-10px] hover:border-white/30">
+                        <div class="relative overflow-hidden rounded-2xl aspect-[4/5] bg-black mb-6">
+                            <img src="images/samsung.png"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                alt="S24 Ultra">
+                            <div
+                                class="absolute top-4 left-4 bg-white/10 backdrop-blur-md text-white text-[10px] font-bold px-3 py-1 rounded-full border border-white/20">
+                                AI INTEGRATED</div>
+                        </div>
+                        <h3 class="text-xl font-outfit font-semibold mb-2">Galaxy S24 Ultra</h3>
+                        <p class="text-white font-bold text-2xl mb-6">PKR 410,000</p>
+                        <div class="flex gap-3">
+                            <button class="btn-click-anim flex-grow bg-white text-black font-bold py-3 rounded-xl">Buy
+                                Now</button>
+                            <button class="btn-click-anim bg-white/5 border border-white/10 p-3 rounded-xl text-sm px-5"
+                                onclick="alert('Specs: Snapdragon 8 Gen 3, 12GB RAM, 5000mAh Battery, AI Features')">View
+                                Specs</button>
+                        </div>
+                    </div>
+                    <!-- Z Fold 5 -->
+                    <div
+                        class="glass-card p-6 rounded-[2rem] group transition-all duration-500 hover:translate-y-[-10px]">
+                        <div class="relative overflow-hidden rounded-2xl aspect-[4/5] bg-black mb-6">
+                            <img src="images/samsung.png"
+                                class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity"
+                                alt="Z Fold 5">
+                        </div>
+                        <h3 class="text-xl font-outfit font-semibold mb-2">Galaxy Z Fold 5</h3>
+                        <p class="text-white font-bold text-2xl mb-6">PKR 485,000</p>
+                        <div class="flex gap-3">
+                            <button class="btn-click-anim flex-grow bg-white text-black font-bold py-3 rounded-xl">Buy
+                                Now</button>
+                            <button class="btn-click-anim bg-white/5 border border-white/10 p-3 rounded-xl text-sm px-5"
+                                onclick="alert('Specs: Foldable Dynamic AMOLED 2X, multitasking beast')">View
+                                Specs</button>
+                        </div>
+                    </div>
+                    <!-- Used S23 Ultra -->
+                    <div class="glass-card p-6 rounded-[2rem] group border-dashed border-white/20">
+                        <div
+                            class="relative overflow-hidden rounded-2xl aspect-[4/5] bg-black/50 mb-6 flex items-center justify-center p-8">
+                            <img src="images/samsung.png" class="w-full h-full object-cover grayscale opacity-30"
+                                alt="Used Samsung">
+                            <div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+                                <span
+                                    class="bg-blue-500 text-white font-black px-4 py-2 rotate-12 text-sm uppercase">CERTIFIED
+                                    PRE-OWNED</span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-outfit font-semibold mb-2 text-white/80">Galaxy S23 Ultra (Used)</h3>
+                        <p class="text-white font-bold text-lg mb-6"><span class="line-through text-white/30 mr-2">PKR
+                                310,000</span> PKR 265,000</p>
+                        <div class="flex gap-3">
+                            <button
+                                class="btn-click-anim flex-grow bg-white text-black font-bold py-3 rounded-xl">Inquire</button>
+                            <button
+                                class="btn-click-anim bg-white/5 border border-white/10 p-3 rounded-xl text-sm px-5">8.5/10
+                                Cond.</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other Androids -->
+            <div id="androids" class="mb-24">
+                <div class="flex items-end justify-between mb-12">
+                    <div>
+                        <h2 class="text-4xl font-outfit font-bold mb-4">Android <span class="text-white/60">Elite</span>
+                        </h2>
+                        <p class="text-white/50 max-w-sm">Premium devices for the discerning user.</p>
+                    </div>
+                    <div class="h-[2px] flex-grow mx-8 bg-white/5 hidden md:block mb-4"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Pixel 8 Pro -->
+                    <div
+                        class="glass-card p-6 rounded-[2rem] group transition-all duration-500 hover:translate-y-[-10px]">
+                        <div class="relative overflow-hidden rounded-2xl aspect-[4/5] bg-black mb-6">
+                            <img src="images/android.png"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                alt="Pixel 8 Pro">
+                        </div>
+                        <h3 class="text-xl font-outfit font-semibold mb-2">Google Pixel 8 Pro</h3>
+                        <p class="text-white font-bold text-2xl mb-6">PKR 285,000</p>
+                        <div class="flex gap-3">
+                            <button class="btn-click-anim flex-grow bg-white text-black font-bold py-3 rounded-xl">Buy
+                                Now</button>
+                            <button class="btn-click-anim bg-white/5 border border-white/10 p-3 rounded-xl text-sm px-5"
+                                onclick="alert('Specs: Tensor G3, Exceptional Camera, AI Editing')">View Specs</button>
+                        </div>
+                    </div>
+                    <!-- OnePlus 12 -->
+                    <div
+                        class="glass-card p-6 rounded-[2rem] group transition-all duration-500 hover:translate-y-[-10px]">
+                        <div class="relative overflow-hidden rounded-2xl aspect-[4/5] bg-black mb-6">
+                            <img src="images/android.png" class="w-full h-full object-cover opacity-80"
+                                alt="OnePlus 12">
+                            <div
+                                class="absolute top-4 right-4 bg-red-600 text-white text-[10px] font-bold px-3 py-1 rounded-full">
+                                FASTEST CHARGING</div>
+                        </div>
+                        <h3 class="text-xl font-outfit font-semibold mb-2">OnePlus 12 (Global)</h3>
+                        <p class="text-white font-bold text-2xl mb-6">PKR 245,000</p>
+                        <div class="flex gap-3">
+                            <button class="btn-click-anim flex-grow bg-white text-black font-bold py-3 rounded-xl">Buy
+                                Now</button>
+                            <button
+                                class="btn-click-anim bg-white/5 border border-white/10 p-3 rounded-xl text-sm px-5">View
+                                Specs</button>
+                        </div>
+                    </div>
+                    <!-- Xiaomi 14 -->
+                    <div
+                        class="glass-card p-6 rounded-[2rem] group transition-all duration-500 hover:translate-y-[-10px]">
+                        <div class="relative overflow-hidden rounded-2xl aspect-[4/5] bg-black mb-6">
+                            <img src="images/android.png" class="w-full h-full object-cover" alt="Xiaomi 14">
+                        </div>
+                        <h3 class="text-xl font-outfit font-semibold mb-2">Xiaomi 14 Pro</h3>
+                        <p class="text-white font-bold text-2xl mb-6">PKR 215,000</p>
+                        <div class="flex gap-3">
+                            <button class="btn-click-anim flex-grow bg-white text-black font-bold py-3 rounded-xl">Buy
+                                Now</button>
+                            <button
+                                class="btn-click-anim bg-white/5 border border-white/10 p-3 rounded-xl text-sm px-5">View
+                                Specs</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accessories Section -->
+            <div id="accessories" class="mb-24">
+                <div class="flex items-end justify-between mb-12">
+                    <div>
+                        <h2 class="text-4xl font-outfit font-bold mb-4">Premium <span class="text-neonGreen">Gear</span>
+                        </h2>
+                        <p class="text-white/50 max-w-sm">Enhance your mobile lifestyle with quality add-ons.</p>
+                    </div>
+                    <div class="h-[2px] flex-grow mx-8 bg-white/5 hidden md:block mb-4"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- AirPods -->
+                    <div
+                        class="glass-card p-6 rounded-[2rem] group transition-all duration-500 hover:translate-y-[-10px]">
+                        <div class="relative overflow-hidden rounded-2xl aspect-[1/1] bg-black/40 mb-6 p-10">
+                            <img src="images/accessories.png"
+                                class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700"
+                                alt="AirPods">
+                        </div>
+                        <h3 class="text-xl font-outfit font-semibold mb-2">AirPods Pro Gen 2</h3>
+                        <p class="text-neonGreen font-bold text-xl mb-6">PKR 65,000</p>
+                        <button class="btn-click-anim w-full bg-white text-black font-bold py-3 rounded-xl">Add to
+                            Cart</button>
+                    </div>
+                    <!-- Watch -->
+                    <div
+                        class="glass-card p-6 rounded-[2rem] group transition-all duration-500 hover:translate-y-[-10px]">
+                        <div class="relative overflow-hidden rounded-2xl aspect-[1/1] bg-black/40 mb-6 p-10">
+                            <img src="images/accessories.png" class="w-full h-full object-contain" alt="Watch">
+                        </div>
+                        <h3 class="text-xl font-outfit font-semibold mb-2">Apple Watch Ultra 2</h3>
+                        <p class="text-neonGreen font-bold text-xl mb-6">PKR 245,000</p>
+                        <button class="btn-click-anim w-full bg-white text-black font-bold py-3 rounded-xl">Add to
+                            Cart</button>
+                    </div>
+                    <!-- Charger -->
+                    <div
+                        class="glass-card p-6 rounded-[2rem] group transition-all duration-500 hover:translate-y-[-10px]">
+                        <div class="relative overflow-hidden rounded-2xl aspect-[1/1] bg-black/40 mb-6 p-10">
+                            <img src="images/accessories.png" class="w-full h-full object-contain" alt="Charger">
+                        </div>
+                        <h3 class="text-xl font-outfit font-semibold mb-2">100W GaN Fast Charger</h3>
+                        <p class="text-neonGreen font-bold text-xl mb-6">PKR 12,500</p>
+                        <button class="btn-click-anim w-full bg-white text-black font-bold py-3 rounded-xl">Add to
+                            Cart</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+
+    </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black pt-20 pb-10 border-t border-white/5">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
+                <div class="col-span-2">
+                    <h2 class="text-3xl font-outfit font-bold text-white mb-6">KUNWER <span
+                            class="text-neonGreen">MOBILES</span></h2>
+                    <p class="text-white/40 max-w-sm mb-8 leading-relaxed">Pakistan's most trusted destination for
+                        premium smartphones. Authenticity guaranteed since 2018.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-4 text-white/40">
+                        <li><a href="#" class="hover:text-neonGreen transition-colors">Home</a></li>
+                        <li><a href="#new-mobiles" class="hover:text-neonGreen transition-colors">New Arrivals</a></li>
+                        <li><a href="#used-mobiles" class="hover:text-neonGreen transition-colors">Pre-Owned</a></li>
+                        <li><a href="#accessories" class="hover:text-neonGreen transition-colors">Accessories</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6">Contact Us</h4>
+                    <div class="text-white/40 space-y-4">
+                        <p class="flex items-center gap-3"><i data-lucide="map-pin" class="w-4"></i> Blue Area,
+                            Islamabad</p>
+                        <p class="flex items-center gap-3"><i data-lucide="phone" class="w-4"></i> +92 300 1234567</p>
+                        <p class="flex items-center gap-3"><i data-lucide="mail" class="w-4"></i> info@kunwermobiles.com
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Media Reveal Logic -->
+            <div class="flex flex-col md:flex-row justify-between items-center pt-10 border-t border-white/5">
+                <p class="text-white/20 text-sm mb-6 md:mb-0">&copy; 2026 Kunwer Mobiles. All Rights Reserved.</p>
+
+                <div class="flex gap-6">
+                    <!-- Instagram -->
+                    <a href="#"
+                        class="social-link flex items-center bg-white/5 p-3 rounded-full hover:bg-neonGreen hover:text-black transition-all group">
+                        <i data-lucide="instagram"></i>
+                        <span class="social-handle text-sm font-bold font-outfit">@KunwerInsta</span>
+                    </a>
+                    <!-- WhatsApp -->
+                    <a href="#"
+                        class="social-link flex items-center bg-white/5 p-3 rounded-full hover:bg-neonGreen hover:text-black transition-all group">
+                        <i data-lucide="phone-call"></i>
+                        <span class="social-handle text-sm font-bold font-outfit">+92 300 1234567</span>
+                    </a>
+                    <!-- Twitter / X -->
+                    <a href="#"
+                        class="social-link flex items-center bg-white/5 p-3 rounded-full hover:bg-neonGreen hover:text-black transition-all group">
+                        <i data-lucide="twitter"></i>
+                        <span class="social-handle text-sm font-bold font-outfit">@KunwerX</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // GSAP Animations
+        gsap.from("#hero-text > *", {
+            y: 50,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.2,
+            ease: "power4.out"
+        });
+
+        gsap.from("#hero-image", {
+            x: 100,
+            opacity: 0,
+            duration: 1.5,
+            ease: "power2.out"
+        });
+
+        // Live Visitor Counter Logic
+        function updateVisitorCount() {
+            const countElement = document.getElementById('visitor-count');
+            const mobileCountElement = document.getElementById('visitor-count-mobile');
+
+            let currentCount = parseInt(countElement.innerText.replace(',', ''));
+
+            // Randomly fluctuate count between 1200 and 1500
+            const change = Math.floor(Math.random() * 5) - 2; // -2 to +2
+            currentCount += change;
+
+            if (currentCount < 1100) currentCount = 1150;
+            if (currentCount > 1600) currentCount = 1580;
+
+            const formatted = currentCount.toLocaleString();
+            countElement.innerText = formatted;
+            mobileCountElement.innerText = formatted;
+        }
+
+        setInterval(updateVisitorCount, 3000);
+
+        // Scroll reveal animation for sections
+        const sections = document.querySelectorAll('main > div');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    gsap.to(entry.target, {
+                        opacity: 1,
+                        y: 0,
+                        duration: 1,
+                        ease: "power2.out"
+                    });
+                }
+            });
+        }, { threshold: 0.1 });
+
+        sections.forEach(section => {
+            gsap.set(section, { opacity: 0, y: 30 });
+            observer.observe(section);
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
